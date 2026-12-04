@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vikash Birthday Surprise ❤️</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ background:linear-gradient(135deg,#16002c,#6b075e,#18002e);
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
+ overflow-x:hidden;
+ min-height:100vh;
+}
+
+section{padding:45px 18px}
+
+h1{
+ font-size:clamp(35px,8vw,65px);
+ color:#ffb6e6;
+ text-shadow:0 0 25px #ff00bb;
+ margin:20px;
+}
+
+h2{color:#ffb6e6;margin:20px}
+
+p{line-height:1.8;font-size:17px}
+
+button{
+ border:0;
+ border-radius:40px;
+ padding:15px 28px;
+ background:linear-gradient(45deg,#ff008c,#ff62c4);
+ color:white;
+ font-size:17px;
+ font-weight:bold;
+ cursor:pointer;
+ margin:20px 5px;
+ box-shadow:0 0 20px #ff00aa;
+}
+
+button:active{transform:scale(.95)}
+
+.heart{
+ font-size:60px;
+ animation:beat 1s infinite;
+}
+
+@keyframes beat{
+ 50%{transform:scale(1.25)}
+}
+
+.gift{
+ font-size:110px;
+ cursor:pointer;
+ display:inline-block;
+ animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+ 50%{transform:translateY(-15px)}
+}
+
+.hidden{display:none}
+
+.card{
+ background:#ffffff15;
+ border:1px solid #ff9cdd55;
+ border-radius:25px;
+ padding:25px;
+ max-width:600px;
+ margin:25px auto;
+ box-shadow:0 0 25px #ff00aa33;
+}
+
+.gallery{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:15px;
+ margin:25px auto;
+}
+
+.gallery img{
+ width:180px;
+ height:210px;
+ object-fit:cover;
+ border-radius:20px;
+ border:3px solid #ff9cdd;
+ box-shadow:0 0 15px #ff00aa;
+}
+
+.cake{font-size:100px}
+
+#message{
+ font-size:20px;
+ color:#ffb6e6;
+ line-height:2;
+}
+
+.confetti{
+ position:fixed;
+ top:-20px;
+ width:10px;
+ height:15px;
+ z-index:100;
+ pointer-events:none;
+ animation:fall 4s linear forwards;
+}
+
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(720deg)}
+}
+
+footer{padding:30px;color:#ffb6e6}
+</style>
+</head>
+
+<body>
+
+<section id="welcome">
+ <div class="heart">❤️</div>
+ <h1>Hey Vikash Bhai!</h1>
+ <h2>Ek special surprise tumhara wait kar raha hai 🎁</h2>
+ <p>Aaj tumhara din hai mere bhai! 🥰</p>
+ <button onclick="start()">Open Your Surprise ❤️</button>
+</section>
+
+<section id="birthday" class="hidden">
+
+ <h1>🎉 HAPPY BIRTHDAY 🎉</h1>
+ <h2>VIKASH BHAI ❤️</h2>
+
+ <div class="cake">🎂</div>
+
+ <div class="card">
+  <p>
+   Mere pyaare bhai Vikash! ❤️<br>
+   Tumhari zindagi hamesha khushiyon se bhari rahe.
+   Tumhare har sapne poore hon aur tum hamesha muskurate raho.
+   <br><br>
+   You are not just my brother,
+   you are my best friend and my strength! 🫂
+  </p>
+ </div>
+
+ <h2>🎁 Tumhare Liye Ek Gift Hai!</h2>
+ <div class="gift" onclick="openGift()">🎁</div>
+ <p>Gift kholne ke liye click karo bhai!</p>
+
+ <div id="giftMessage" class="card hidden">
+  <h2>❤️ SURPRISE! ❤️</h2>
+  <p id="message">
+   Bhai, duniya mein sabse special rishta apna hai.
+   Chahe kitni bhi doori ho, tu hamesha mere dil ke paas rahega.
+   <br><br>
+   Love You Mere Bhai! 🫂
+  </p>
+ </div>
+
+ <h2>📸 Our Special Memories</h2>
+ <div class="gallery">
+  <img src="vikash1.jpg" alt="Vikash memory 1"
+       onerror="this.style.display='none'">
+  <img src="vikash2.jpg" alt="Vikash memory 2"
+       onerror="this.style.display='none'">
+  <img src="vikash3.jpg" alt="Vikash memory 3"
+       onerror="this.style.display='none'">
+ </div>
+ <p>Hamari yaadein hamesha special rahengi! ❤️</p>
+
+ <button onclick="celebrate()">🎊 Once Again Celebrate!</button>
+
+</section>
+
+<footer>
+ Made with ❤️ by Your Loving Brother
+ <br> Forever Brothers 🫂
+</footer>
+
+<script>
+function start(){
+ document.getElementById("welcome").style.display="none";
+ document.getElementById("birthday").classList.remove("hidden");
+ celebrate();
+}
+
+function openGift(){
+ document.getElementById("giftMessage").classList.remove("hidden");
+ document.querySelector(".gift").innerHTML="🎉";
+ celebrate();
+}
+
+function celebrate(){
+ for(let i=0;i<150;i++){
+  let c=document.createElement("div");
+  c.className="confetti";
+  c.style.left=Math.random()*100+"vw";
+  c.style.backgroundColor=[
+   "#ff008c","#ffff00","#00ffff",
+   "#ffffff","#ff6600","#aaff00"
+  ][Math.floor(Math.random()*6)];
+  c.style.animationDuration=(2+Math.random()*3)+"s";
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),5000);
+ }
+}
+</script>
+
+</body>
+</html>
+
+<h2>❤️ Meri Aur Mere Bhai Ki Yaadein ❤️</h2>
+
+<div class="gallery">
+    <img src="vikash1.jpg"
+         alt="Me and my brother Vikash">
+</div>
+
+<div class="card">
+    <h2>🫂 Brothers Forever</h2>
+    <p>
+       Ye photo sirf ek photo nahi hai,
+       ye hamare rishte ki ek khoobsurat yaad hai.
+
+       Chahe zindagi mein kitni bhi mushkilein aayein,
+       hum dono hamesha ek dusre ke saath rahenge.
+
+       Love You Mere Bhai Vikash! ❤️
+    </p>
+</div>
